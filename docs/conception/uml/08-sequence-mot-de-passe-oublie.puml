@@ -1,0 +1,62 @@
+@startuml 08-sequence-mot-de-passe-oublie
+skinparam style strictuml
+hide footbox
+autonumber
+title sd Mot de passe oublié et réinitialisation
+
+actor "Visiteur" as V
+participant ":ForgotPassword" as F
+participant ":ResetPassword" as P
+participant ":UserRepository" as R
+participant ":Base de données" as BDD
+participant ":Service e-mail" as M
+
+== Étape 1 : demande du lien ==
+
+V -> F ++ : POST pseudo ou e-mail, csrf_token
+F -> F : Csrf::validateToken(csrf_token)
+F -> R ++ : findByUsernameOrEmail(identifiant)
+R -> BDD ++ : SELECT FROM User_
+BDD --> R -- : ligne utilisateur ou aucune
+R --> F -- : User ou null
+
+opt le compte existe
+  F -> F : jeton = random_bytes(32)
+  F -> F : hash = sha256(jeton)
+  F -> R ++ : createPasswordReset(id, hash, maintenant + 15 min)
+  R -> BDD ++ : DELETE puis INSERT INTO PasswordReset_
+  BDD --> R -- : ok
+  R --> F -- : ok
+  F ->> M : mail(e-mail, lien contenant le jeton)
+  M ->> V : e-mail avec le lien
+end
+
+F --> V -- : "Si ce compte existe, un e-mail a été envoyé"
+
+== Étape 2 : nouveau mot de passe ==
+
+V -> P ++ : GET reset_password?token=jeton
+P -> P : hash = sha256(jeton)
+P -> R ++ : findUserByResetToken(hash)
+R -> BDD ++ : SELECT User_ JOIN PasswordReset_ (jeton non expiré)
+BDD --> R -- : ligne utilisateur ou aucune
+R --> P -- : User ou null
+
+alt lien invalide ou expiré
+  P --> V : "Le lien est invalide ou a expiré"
+else lien valide
+  P --> V : formulaire du nouveau mot de passe
+  V -> P : POST mot de passe, confirmation, csrf_token
+  P -> P : Csrf::validateToken(csrf_token)
+  P -> R ++ : updatePassword(id, mot de passe, confirmation)
+  R -> BDD ++ : UPDATE User_ (nouveau hash)
+  BDD --> R -- : ok
+  R --> P -- : ok
+  P -> R ++ : deletePasswordReset(hash)
+  R -> BDD ++ : DELETE FROM PasswordReset_
+  BDD --> R -- : ok
+  R --> P -- : ok
+  P --> V : redirection vers la connexion (reset=success)
+end
+deactivate P
+@enduml
