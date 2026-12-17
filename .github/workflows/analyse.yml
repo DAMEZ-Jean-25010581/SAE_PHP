@@ -108,3 +108,65 @@ jobs:
           path: |
             pages/
             php-server.log
+
+  tests:
+    name: Tests PHPUnit + couverture
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: mariadb:11
+        env:
+          MARIADB_DATABASE: cyberlab_test
+          MARIADB_USER: cyberlab
+          MARIADB_PASSWORD: cyberlab
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=3s --health-timeout=5s --health-retries=20
+    env:
+      # Base dédiée aux tests d'intégration (ils vident les tables)
+      DB_TEST_HOST: 127.0.0.1
+      DB_TEST_PORT: 3306
+      DB_TEST_NAME: cyberlab_test
+      DB_TEST_USER: cyberlab
+      DB_TEST_PASS: cyberlab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql
+          coverage: pcov
+          tools: composer
+      - name: Installer PHPUnit (Composer)
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Créer les tables de la base de test (BDD/mysql)
+        run: |
+          for f in BDD/mysql/*.sql; do
+            echo "Import de $f"
+            mysql -h 127.0.0.1 -u cyberlab -pcyberlab cyberlab_test < "$f"
+          done
+      - name: Tests et couverture de code
+        run: |
+          vendor/bin/phpunit --colors=never \
+            --coverage-text --coverage-html coverage --coverage-clover coverage/clover.xml \
+            | tee phpunit.txt
+      - name: Résumé de la couverture
+        if: always()
+        run: |
+          {
+            echo '## Tests PHPUnit et couverture de code'
+            echo '```'
+            grep -E '^(OK|Tests:|FAILURES|ERRORS)' phpunit.txt || true
+            sed -n '/Summary:/,/Lines:/p' phpunit.txt
+            echo '```'
+            echo 'Rapport détaillé : artefact **couverture-html** en bas de cette page (ouvrir index.html).'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Rapport de couverture HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-html
+          path: coverage/
