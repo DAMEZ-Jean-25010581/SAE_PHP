@@ -1,0 +1,38 @@
+@startuml 11-sequence-modules
+skinparam style strictuml
+hide footbox
+autonumber
+title sd Consulter les modules
+
+actor "Étudiant" as E
+participant ":ModulesController" as C
+participant ":ModuleRepository" as R
+participant ":UserCourseProgressModel" as P
+participant ":Base de données" as BDD
+participant ":ModulesView" as Vue
+
+E -> C ++ : GET ?action=modules
+C -> R ++ : findAll()
+R -> BDD ++ : SELECT Module_ + COUNT(Course_)\nORDER BY position
+BDD --> R -- : lignes des modules
+R --> C -- : liste de Module (avec nombre de cours)
+
+opt utilisateur connecté
+  loop pour chaque module
+    C -> P ++ : countCompletedByModule(userId, moduleId)
+    P -> BDD ++ : SELECT COUNT(*) FROM UserCourseProgress_\nJOIN Course_ JOIN Level_ (is_completed)
+    BDD --> P -- : nombre de cours terminés
+    P --> C -- : nombre de cours terminés
+    C -> C : progression = terminés / nombre de cours
+  end
+end
+
+alt aucun module
+  C -> Vue ++ : render(modules = [])
+  Vue --> E -- : "Aucun module pour le moment"
+else au moins un module
+  C -> Vue ++ : render(modules, progression)
+  Vue --> E -- : cartes des modules (description,\nnombre de cours, progression)
+end
+deactivate C
+@enduml

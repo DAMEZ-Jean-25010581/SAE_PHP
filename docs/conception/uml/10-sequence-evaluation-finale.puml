@@ -1,0 +1,61 @@
+@startuml 10-sequence-evaluation-finale
+skinparam style strictuml
+hide footbox
+autonumber
+title sd Évaluation finale d'un module
+
+actor "Étudiant" as E
+participant ":ExamController" as C
+participant ":ExamModel" as M
+participant ":Base de données" as BDD
+participant ":ExamView" as Vue
+
+E -> C ++ : GET évaluation finale du module (module_id)
+
+alt non connecté
+  C --> E : redirection vers la connexion
+else connecté
+  C -> M ++ : getExam(module_id)
+  M -> BDD ++ : SELECT Exam_, ExamQuestion_
+  BDD --> M -- : questions
+  M --> C -- : examen sans les réponses attendues
+  C -> Vue ++ : render(questions)
+  Vue --> E -- : questions à réponse libre
+
+  E -> C : POST réponses écrites, csrf_token
+  C -> C : Csrf::validateToken(csrf_token)
+
+  alt jeton CSRF invalide
+    C -> Vue ++ : render("Jeton de sécurité invalide")
+    Vue --> E -- : examen avec le message d'erreur
+  else jeton valide
+    loop pour chaque question
+      C -> M ++ : checkAnswer(question_id, réponse)
+      M -> BDD ++ : SELECT expected_answer
+      BDD --> M -- : réponse attendue
+      M -> M : compare avec la réponse de l'étudiant
+      M -> BDD ++ : INSERT INTO UserExamAnswer_ (is_correct)
+      BDD --> M -- : ok
+      M --> C -- : is_correct
+    end
+
+    C -> M ++ : computeGrade(user_id, exam_id)
+    M -> BDD ++ : INSERT ou UPDATE UserExamResult_ (grade, is_completed)
+    BDD --> M -- : ok
+    M --> C -- : note
+
+    alt module validé
+      C -> M ++ : updateUserProgress(user_id)
+      M -> BDD ++ : UPDATE User_ (total_points, progress)
+      BDD --> M -- : ok
+      M --> C -- : ok
+      C -> Vue ++ : render(module validé, points gagnés)
+      Vue --> E -- : résultat de l'évaluation
+    else module non validé
+      C -> Vue ++ : render(évaluation échouée, nouvelle tentative possible)
+      Vue --> E -- : résultat de l'évaluation
+    end
+  end
+end
+deactivate C
+@enduml

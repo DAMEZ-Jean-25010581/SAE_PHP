@@ -1,0 +1,89 @@
+@startuml 05-cas-utilisation
+skinparam style strictuml
+left to right direction
+skinparam packageStyle rectangle
+title Diagramme de cas d'utilisation - CyberLab
+
+actor "Internaute" as I
+actor "Visiteur" as V
+actor "Étudiant" as E
+actor "Service e-mail" as M <<système>>
+
+V --|> I
+E --|> I
+
+rectangle "CyberLab" {
+  usecase "Consulter l'accueil\net le classement" as UC1
+  usecase "Consulter les pages\nd'information" as UC2
+  usecase "Envoyer un message\nde contact" as UC3
+
+  usecase "S'inscrire" as UC4
+  usecase UC5 as "Se connecter
+--
+point d'extension :
+échec d'authentification"
+  usecase "Réinitialiser son\nmot de passe" as UC6
+
+  usecase "Consulter les modules" as UC7
+  usecase UC8 as "Lire un cours
+--
+point d'extension :
+fin du cours"
+  usecase "Consulter la synthèse\nd'un module" as UC9
+  usecase UC10 as "Passer un test (QCM)
+--
+point d'extension :
+résultat du test"
+  usecase UC11 as "Passer l'évaluation finale
+--
+point d'extension :
+résultat de l'évaluation"
+  usecase "Consulter son historique\nd'évaluations" as UC12
+  usecase "Modifier son compte" as UC13
+  usecase "Supprimer son compte" as UC14
+  usecase "Se déconnecter" as UC15
+
+  usecase "Bloquer la connexion\npendant 15 min" as X1
+  usecase "Envoyer le lien\npar e-mail" as X2
+  usecase "Marquer le cours\ncomme lu" as X3
+  usecase "Corriger et enregistrer\nla note" as X4
+  usecase "Débloquer le\nniveau suivant" as X7
+  usecase "Mettre à jour les points\net la progression" as X5
+  usecase "Confirmer avec le\nmot de passe actuel" as X6
+}
+
+I -- UC1
+I -- UC2
+I -- UC3
+
+V -- UC4
+V -- UC5
+V -- UC6
+
+E -- UC7
+E -- UC8
+E -- UC9
+E -- UC10
+E -- UC11
+E -- UC12
+E -- UC13
+E -- UC14
+E -- UC15
+
+UC6 ..> X2 : <<include>>
+X2 -- M
+
+UC5 <.. X1 : <<extend>>\n{5 échecs en moins de 15 min}
+
+UC8 <.. X3 : <<extend>>\n{fin du cours atteinte}
+
+UC10 ..> X4 : <<include>>
+UC11 ..> X4 : <<include>>
+
+UC10 <.. X7 : <<extend>>\n{note >= 75}
+
+UC11 <.. X5 : <<extend>>\n{module validé}
+
+UC13 ..> X6 : <<include>>
+UC14 ..> X6 : <<include>>
+@enduml

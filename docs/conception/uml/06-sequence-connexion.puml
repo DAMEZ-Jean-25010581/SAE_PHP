@@ -1,0 +1,44 @@
+@startuml 06-sequence-connexion
+skinparam style strictuml
+hide footbox
+autonumber
+title sd Connexion
+
+actor "Visiteur" as V
+participant ":Login" as C
+participant "Csrf" as CS
+participant ":UserRepository" as R
+participant ":Base de données" as BDD
+participant ":LoginView" as Vue
+
+V -> C ++ : POST identifiant, mot de passe, csrf_token
+C -> C : lockRemaining(identifiant)
+C -> CS ++ : validateToken(csrf_token)
+CS --> C -- : booléen
+
+alt jeton CSRF invalide
+  C -> Vue ++ : render("Jeton de sécurité invalide")
+  Vue --> V -- : page de connexion avec l'erreur
+else 5 échecs en moins de 15 min
+  C -> Vue ++ : render("Trop de tentatives")
+  Vue --> V -- : page de connexion avec l'erreur
+else sinon
+  C -> R ++ : login(identifiant, mot de passe)
+  R -> BDD ++ : SELECT FROM User_ (pseudo ou e-mail)
+  BDD --> R -- : ligne utilisateur ou aucune
+  R -> R : password_verify(mot de passe, hash)
+  R --> C -- : User ou UserException
+
+  alt identifiants corrects
+    C -> C : clearAttempts(identifiant)
+    C -> C : session_regenerate_id(true)
+    C -> C : enregistre l'utilisateur dans $_SESSION
+    C --> V : redirection vers l'accueil
+  else identifiants incorrects
+    C -> C : recordFailure(identifiant)
+    C -> Vue ++ : render("Identifiants invalides")
+    Vue --> V -- : page de connexion avec l'erreur
+  end
+end
+deactivate C
+@enduml

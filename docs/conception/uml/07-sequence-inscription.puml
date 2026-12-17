@@ -1,0 +1,42 @@
+@startuml 07-sequence-inscription
+skinparam style strictuml
+hide footbox
+autonumber
+title sd Inscription
+
+actor "Visiteur" as V
+participant ":Register" as C
+participant "Csrf" as CS
+participant ":UserRepository" as R
+participant ":Base de données" as BDD
+participant ":RegisterView" as Vue
+
+V -> C ++ : POST pseudo, e-mail, mot de passe, confirmation, csrf_token
+C -> CS ++ : validateToken(csrf_token)
+CS --> C -- : booléen
+
+alt jeton CSRF invalide ou pseudo invalide
+  C -> Vue ++ : render(erreur)
+  Vue --> V -- : page d'inscription avec l'erreur
+else sinon
+  C -> R ++ : createUser(pseudo, e-mail, mot de passe, confirmation)
+  R -> R : vérifie les champs, l'e-mail (format, domaine MX)\net les règles du mot de passe
+  R -> BDD ++ : SELECT FROM User_ (pseudo ou e-mail déjà utilisé ?)
+  BDD --> R -- : résultat
+
+  opt données valides et disponibles
+    R -> R : password_hash(mot de passe)
+    R -> BDD ++ : INSERT INTO User_
+    BDD --> R -- : ok
+  end
+  R --> C -- : ok ou UserException
+
+  alt compte créé
+    C --> V : redirection vers la connexion (registered=success)
+  else UserException
+    C -> Vue ++ : render(message de l'exception)
+    Vue --> V -- : page d'inscription avec l'erreur
+  end
+end
+deactivate C
+@enduml
