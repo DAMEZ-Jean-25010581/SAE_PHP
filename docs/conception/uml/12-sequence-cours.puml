@@ -1,0 +1,64 @@
+@startuml 12-sequence-cours
+skinparam style strictuml
+hide footbox
+autonumber
+title sd Lire un cours
+
+actor "Étudiant" as E
+participant ":CourseController" as C
+participant ":CourseModel" as CM
+participant ":LevelModel" as L
+participant ":UserCourseProgressModel" as P
+participant ":Base de données" as BDD
+participant ":CourseView" as Vue
+
+E -> C ++ : GET ?action=cours&id=courseId
+
+alt non connecté
+  C --> E : redirection vers la connexion
+else connecté
+  C -> CM ++ : findById(courseId)
+  CM -> BDD ++ : SELECT FROM Course_ WHERE course_id
+  BDD --> CM -- : ligne du cours ou aucune
+  CM --> C -- : Course ou null
+
+  alt cours introuvable
+    C --> E : page 404
+  else cours trouvé
+    C -> C : isLevelUnlocked(userId, levelId)
+    activate C
+    C -> L ++ : findPrevious(moduleId, index)
+    L -> BDD ++ : SELECT FROM Level_
+    BDD --> L -- : niveau précédent ou aucun
+    L --> C -- : Level ou null
+    deactivate C
+
+    alt niveau verrouillé (test du niveau précédent non réussi)
+      C --> E : redirection vers la page des modules
+    else niveau accessible
+      C -> CM ++ : findByModule(moduleId)
+      CM -> BDD ++ : SELECT FROM Course_ JOIN Level_ ORDER BY index
+      BDD --> CM -- : cours du module
+      CM --> C -- : liste de Course
+      C -> C : cherche le cours précédent et le suivant
+      C -> P ++ : isCompleted(userId, courseId)
+      P -> BDD ++ : SELECT FROM UserCourseProgress_
+      BDD --> P -- : ligne ou aucune
+      P --> C -- : booléen
+      C -> Vue ++ : render(cours, précédent, suivant,\nfil d'Ariane Module > Cours, déjà lu)
+      Vue --> E -- : page du cours
+
+      opt l'étudiant clique sur "Marquer comme lu"
+        E -> C : POST course_id, csrf_token
+        C -> C : Csrf::validateToken(csrf_token)
+        C -> P ++ : markCompleted(userId, courseId)
+        P -> BDD ++ : INSERT INTO UserCourseProgress_ (is_completed = 1)
+        BDD --> P -- : ok
+        P --> C -- : ok
+        C --> E : redirection vers le cours suivant
+      end
+    end
+  end
+end
+deactivate C
+@enduml

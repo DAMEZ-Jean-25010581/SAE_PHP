@@ -1,0 +1,49 @@
+@startuml 13-sequence-synthese
+skinparam style strictuml
+hide footbox
+autonumber
+title sd Consulter la synthèse d'un module
+
+actor "Étudiant" as E
+participant ":SynthesisController" as C
+participant ":SynthesisModel" as S
+participant ":CourseModel" as CM
+participant ":UserCourseProgressModel" as P
+participant ":Base de données" as BDD
+participant ":SynthesisView" as Vue
+
+E -> C ++ : GET ?action=synthese&module=moduleId
+
+alt non connecté
+  C --> E : redirection vers la connexion
+else connecté
+  C -> S ++ : findByModule(moduleId)
+  S -> BDD ++ : SELECT FROM Synthesis_ WHERE module_id
+  BDD --> S -- : ligne de la synthèse ou aucune
+  S --> C -- : Synthesis ou null
+
+  alt synthèse introuvable
+    C --> E : page 404
+  else synthèse trouvée
+    C -> C : isUnlocked(userId, moduleId)
+    activate C
+    C -> CM ++ : countByModule(moduleId)
+    CM -> BDD ++ : SELECT COUNT(*) FROM Course_ JOIN Level_
+    BDD --> CM -- : nombre de cours
+    CM --> C -- : nombre de cours
+    C -> P ++ : countCompletedByModule(userId, moduleId)
+    P -> BDD ++ : SELECT COUNT(*) FROM UserCourseProgress_
+    BDD --> P -- : nombre de cours terminés
+    P --> C -- : nombre de cours terminés
+    deactivate C
+
+    alt tous les cours du module ne sont pas terminés
+      C --> E : redirection vers la page des modules
+    else tous les cours sont terminés
+      C -> Vue ++ : render(synthèse : notions clés de chaque cours)
+      Vue --> E -- : page de synthèse (imprimable)
+    end
+  end
+end
+deactivate C
+@enduml
