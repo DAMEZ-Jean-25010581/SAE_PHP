@@ -43,7 +43,7 @@
         button.setAttribute('aria-label', label);
         button.setAttribute('title', label);
         if (icon) {
-            icon.src = '/_assets/images/icons/' + (theme === 'light' ? 'Moon_icon.svg' : 'Light_mode_icon.svg');
+            icon.src = '/_assets/images/icons/' + (theme === 'light' ? 'moonIcon.svg' : 'lightModeIcon.svg');
             icon.alt = label;
         }
     }
