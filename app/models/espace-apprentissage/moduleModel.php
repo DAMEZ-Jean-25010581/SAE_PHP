@@ -63,9 +63,9 @@ class Module
         return $this;
     }
 
-    public function findAll()
+    public function findAll(PDO $pdo): array
     {
-        $stmt = $this->pdo->query('SELECT * FROM Module');
+        $stmt = $pdo->query('SELECT * FROM Module');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
