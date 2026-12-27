@@ -38,20 +38,28 @@ spl_autoload_register(function (string $class): void {
         $camelName = lcfirst($className);
         $shortName = lcfirst(preg_replace('/Controller$/', '', $className));
 
-        $candidates = [
-            $dir . $relativePath . '.php',
-            $dir . $className . '.php',
-            $dir . $snakeName . '.php',
-            $dir . $camelName . '.php',
-            $dir . $shortName . '.php',
-            // Fichiers renommés en xxxController.php (PR #101)
-            $dir . $shortName . 'Controller.php',
+                $names = [
+            $relativePath,
+            $className,
+            $snakeName,
+            $camelName,
+            $shortName,
+            $shortName . 'Controller',
+            $camelName . 'Model',
         ];
 
-        foreach ($candidates as $file) {
-            if (file_exists($file)) {
-                require_once $file;
-                return;
+        $folders = [$dir];
+        foreach (glob($dir . '*', GLOB_ONLYDIR) as $subFolder) {
+            $folders[] = $subFolder . '/';
+        }
+
+        foreach ($folders as $folder) {
+            foreach ($names as $name) {
+                $file = $folder . $name . '.php';
+                if (file_exists($file)) {
+                    require_once $file;
+                    return;
+                }
             }
         }
     }
