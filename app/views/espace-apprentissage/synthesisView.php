@@ -10,7 +10,7 @@ namespace SAE_PHP\views;
  *   - module     : ['id' => int, 'name' => string, 'description' => string]
  *   - syntheses  : liste de ['title' => string, 'content' => string]
  */
-class SyntheseView implements ViewInterface
+class SynthesisView implements ViewInterface
 {
     /** @param array<string, mixed> $params */
     public function render(array $params = []): void
