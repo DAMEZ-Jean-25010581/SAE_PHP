@@ -5,8 +5,8 @@ spl_autoload_register(function (string $class): void {
 
     $classMap = [
         'Includes\\Database\\DatabaseConnection' => __DIR__ . '/database.php',
-        'SAE_PHP\\models\\User'                  => $rootDir . '/app/models/user.php',
-        'SAE_PHP\\models\\UserRepository'        => $rootDir . '/app/models/user.php',
+        'SAE_PHP\\models\\User'                  => $rootDir . '/app/models/utilisateurs/user.php',
+        'SAE_PHP\\models\\UserRepository'        => $rootDir . '/app/models/utilisateurs/user.php',
     ];
 
     $prefixes = [
