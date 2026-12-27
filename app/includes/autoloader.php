@@ -4,6 +4,7 @@ spl_autoload_register(function (string $class): void {
     $rootDir = dirname(__DIR__, 2);
 
     $classMap = [
+        'SAE_PHP\\models\\Exceptions\\UserException' => $rootDir . '/app/models/exceptions/userException.php',
         'Includes\\Database\\DatabaseConnection' => __DIR__ . '/database.php',
         'SAE_PHP\\models\\User'                  => $rootDir . '/app/models/utilisateurs/user.php',
         'SAE_PHP\\models\\UserRepository'        => $rootDir . '/app/models/utilisateurs/user.php',
