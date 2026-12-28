@@ -29,7 +29,7 @@ services:
     volumes:
       - dbdata:/var/lib/mysql
       # Les .sql sont exécutés par ordre alphabétique au 1er démarrage
-      - ./BDD/mysql:/docker-entrypoint-initdb.d:ro
+      - ./database/mysql:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 3s
