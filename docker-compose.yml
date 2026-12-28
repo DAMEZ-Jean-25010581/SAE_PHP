@@ -5,8 +5,10 @@ services:
       - "8080:80"
     volumes:
       - ./:/var/www/html
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      DB_HOST: db
+      DB_HOST: ${DB_HOST:-host.docker.internal}
       DB_PORT: 3306
       DB_NAME: ${DB_NAME:-cyberlab}
       DB_USER: ${DB_USER:-cyberlab}
@@ -27,7 +29,7 @@ services:
     volumes:
       - dbdata:/var/lib/mysql
       # Les .sql sont exécutés par ordre alphabétique au 1er démarrage
-      - ./BDD/mysql:/docker-entrypoint-initdb.d:ro
+      - ./database/mysql:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 3s
