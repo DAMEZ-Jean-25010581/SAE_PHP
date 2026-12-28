@@ -11,7 +11,7 @@ use Utils\SessionHelpers;
 use Utils\Template;
 use SAE_PHP\views\AccountView;
 
-class Account
+class AccountController
 {
     use RequestInput;
     
@@ -50,7 +50,7 @@ class Account
         $user = $userRepository->findById($userId);
 
         if ($user === null) {
-            Logout::destroySession();
+            LogoutController::destroySession();
             header('Location: /index.php?action=login');
             exit;
         }
@@ -70,8 +70,8 @@ class Account
             case 'username':
                 $username = trim($this->post('username'));
 
-                if ($username !== '' && !preg_match(Register::USERNAME_PATTERN, $username)) {
-                    throw new UserException(Register::USERNAME_RULES);
+                if ($username !== '' && !preg_match(RegisterController::USERNAME_PATTERN, $username)) {
+                    throw new UserException(RegisterController::USERNAME_RULES);
                 }
 
                 if ($username === ($_SESSION['user']['username'] ?? null)) {
@@ -103,7 +103,7 @@ class Account
             case 'delete':
                 $userRepository->checkPassword($userId, $this->post('current_password'));
                 $userRepository->deleteUser($userId);
-                Logout::destroySession();
+                LogoutController::destroySession();
                 header('Location: /');
                 exit;
         }

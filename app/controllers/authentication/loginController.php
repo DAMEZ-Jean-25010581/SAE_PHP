@@ -11,7 +11,7 @@ use Utils\SessionHelpers;
 use Utils\Template;
 use SAE_PHP\views\LoginView;
 
-class Login
+class LoginController
 {
     use RequestInput;
 

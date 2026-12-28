@@ -4,7 +4,7 @@ namespace SAE_PHP\controllers;
 
 use Utils\Csrf;
 
-class Logout
+class LogoutController
 {
     use RequestInput;
 

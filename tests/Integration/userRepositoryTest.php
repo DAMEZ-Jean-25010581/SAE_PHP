@@ -10,7 +10,7 @@ use SAE_PHP\models\User;
 use SAE_PHP\models\UserRepository;
 
 /**
- * Tests de UserRepository avec une vraie base MariaDB (tables de BDD/mysql).
+ * Tests de UserRepository avec une vraie base MariaDB (tables de database/mysql).
  *
  * ATTENTION : chaque test VIDE les tables User_ et PasswordReset_. Ils ne tournent donc
  * que sur une base de test dédiée, indiquée par DB_TEST_NAME (jamais la base de dev) :

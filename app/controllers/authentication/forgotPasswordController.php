@@ -11,7 +11,7 @@ use Utils\Csrf;
 use Utils\Template;
 use SAE_PHP\views\ForgotPasswordView;
 
-class ForgotPassword
+class ForgotPasswordController
 {
     use RequestInput;
 

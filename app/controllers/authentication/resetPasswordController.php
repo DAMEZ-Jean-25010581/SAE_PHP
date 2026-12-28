@@ -10,7 +10,7 @@ use Utils\Csrf;
 use Utils\Template;
 use SAE_PHP\views\ResetPasswordView;
 
-class ResetPassword
+class ResetPasswordController
 {
     use RequestInput;
 

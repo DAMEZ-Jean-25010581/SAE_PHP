@@ -12,7 +12,7 @@ use PDOException;
  *  1. config/config.local.php  (sur alwaysdata, fichier non versionné)
  *  2. variables d'environnement DB_*    (en local, fournies par Docker)
  *
- * Le schéma de la base est dans BDD/mysql/*.sql (plus créé ici).
+ * Le schéma de la base est dans database/mysql/*.sql (plus créé ici).
  */
 class DatabaseConnection
 {

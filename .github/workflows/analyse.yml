@@ -85,9 +85,9 @@ jobs:
           php-version: '8.3'
           extensions: pdo_mysql
           coverage: none
-      - name: Créer les tables (BDD/mysql)
+      - name: Créer les tables (database/mysql)
         run: |
-          for f in BDD/mysql/*.sql; do
+          for f in database/mysql/*.sql; do
             echo "Import de $f"
             mysql -h 127.0.0.1 -u cyberlab -pcyberlab cyberlab < "$f"
           done
@@ -142,9 +142,9 @@ jobs:
           tools: composer
       - name: Installer PHPUnit (Composer)
         run: composer install --no-interaction --no-progress --prefer-dist
-      - name: Créer les tables de la base de test (BDD/mysql)
+      - name: Créer les tables de la base de test (database/mysql)
         run: |
-          for f in BDD/mysql/*.sql; do
+          for f in database/mysql/*.sql; do
             echo "Import de $f"
             mysql -h 127.0.0.1 -u cyberlab -pcyberlab cyberlab_test < "$f"
           done
