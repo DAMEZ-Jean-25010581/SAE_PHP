@@ -18,27 +18,27 @@ class Web
         });
 
         Route::add('/login', function () {
-            (new \SAE_PHP\controllers\Login())->execute();
+            (new \SAE_PHP\controllers\LoginController())->execute();
         }, ['GET', 'POST']);
 
         Route::add('/register', function () {
-            (new \SAE_PHP\controllers\Register())->execute();
+            (new \SAE_PHP\controllers\RegisterController())->execute();
         }, ['GET', 'POST']);
 
         Route::add('/logout', function () {
-            (new \SAE_PHP\controllers\Logout())->execute();
+            (new \SAE_PHP\controllers\LogoutController())->execute();
         }, ['POST']);
 
         Route::add('/forgot_password', function () {
-            (new \SAE_PHP\controllers\ForgotPassword())->execute();
+            (new \SAE_PHP\controllers\ForgotPasswordController())->execute();
         }, ['GET', 'POST']);
 
         Route::add('/reset_password', function () {
-            (new \SAE_PHP\controllers\ResetPassword())->execute();
+            (new \SAE_PHP\controllers\ResetPasswordController())->execute();
         }, ['GET', 'POST']);
 
         Route::add('/account', function () {
-            (new \SAE_PHP\controllers\Account())->execute();
+            (new \SAE_PHP\controllers\AccountController())->execute();
         }, ['GET', 'POST']);
 
         Route::add('/a-propos', function () {
