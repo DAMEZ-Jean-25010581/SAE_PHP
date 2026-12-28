@@ -34,7 +34,7 @@ class ModuleController
 
     public function execute(): void
     {
-        Template::render(ModulesView::class, [
+        Template::render(ModuleView::class, [
             'title'   => 'CyberLab - Modules',
             'modules' => self::MODULES,
             'levels'  => self::LEVELS,
