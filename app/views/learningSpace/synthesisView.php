@@ -46,7 +46,7 @@ class SynthesisView implements ViewInterface
     <?php endif; ?>
 
     <div class="synthesis-actions">
-        <a class="btn" href="index.php?action=modules">RETOUR AUX MODULES</a>
+        <a class="btn" href="index.php#levels">RETOUR AUX MODULES</a>
         <button type="button" class="btn" id="print-synthesis">IMPRIMER</button>
         <?php if ($moduleId > 0): ?>
             <a class="btn" href="index.php?action=evaluation&amp;module=<?= $moduleId ?>">PASSER L'ÉVALUATION</a>

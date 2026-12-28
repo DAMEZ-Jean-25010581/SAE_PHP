@@ -63,26 +63,7 @@ class HomeView implements ViewInterface
 
 <!-- LEVELS -->
 <section id="levels">
-    <h2 class="subtitle">Niveaux</h2>
-    <h3 class="subsubtitle">// Apprenez le piratage en le pratiquant</h3>
-
-    <!-- LEVELS LIST -->
-    <section class="rectangle-list">
-        <ul>
-            <li class="level-rectangle">
-                <span class="rectangle-text">Injection SQL</span>
-                <p>Découvrez comment injecter du code SQL malveillant pour manipuler ou extraire les données d'une base de données</p>
-            </li>
-            <li class="level-rectangle">
-                <span class="rectangle-text">IDOR</span>
-                <p>Modifiez un identifiant dans une requête pour accéder aux données d'un autre utilisateur sans autorisation</p>
-            </li>
-            <li class="level-rectangle">
-                <span class="rectangle-text">Fuite de données</span>
-                <p>Exploitez un chiffrement faible ou absent pour intercepter des mots de passe ou données confidentielles</p>
-            </li>
-        </ul>
-    </section>
+    <?php (new ModuleView())->render($params); ?>
 </section>
 
 <!-- RANKING -->
