@@ -2,7 +2,7 @@
 
 namespace SAE_PHP\controllers;
 
-trait RequestInput
+trait RequestInputController
 {
     private function isPost(): bool
     {

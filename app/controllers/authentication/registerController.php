@@ -11,7 +11,7 @@ use Utils\SessionHelpers;
 use Utils\Template;
 use SAE_PHP\views\RegisterView;
 
-class Register
+class RegisterController
 {
     use RequestInput;
 

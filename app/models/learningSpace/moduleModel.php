@@ -4,7 +4,7 @@ namespace SAE_PHP\models;
 
 use PDO;
 
-class Module
+class ModuleModel
 {
     private ?int $id;
     private string $name;
