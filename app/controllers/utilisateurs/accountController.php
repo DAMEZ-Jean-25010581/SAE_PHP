@@ -10,8 +10,8 @@ use Utils\Csrf;
 use Utils\SessionHelpers;
 use Utils\Template;
 use SAE_PHP\views\AccountView;
-use SAE_PHP\controllers\authentication\LogoutController;
-use SAE_PHP\controllers\authentication\RegisterController;
+use SAE_PHP\controllers\LogoutController;
+use SAE_PHP\controllers\RegisterController;
 
 class AccountController
 {
