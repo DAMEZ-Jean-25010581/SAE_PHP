@@ -46,7 +46,7 @@ class Web
         });
 
         Route::add('/modules', function () {
-            (new \SAE_PHP\controllers\ModulesController())->execute();
+            (new \SAE_PHP\controllers\ModuleController())->execute();
         });
 
         Route::add('/contact', function () {

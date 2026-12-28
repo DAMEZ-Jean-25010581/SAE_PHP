@@ -3,7 +3,7 @@
 namespace SAE_PHP\controllers;
 
 use Utils\Template;
-use SAE_PHP\views\ModulesView;
+use SAE_PHP\views\ModuleView;
 
 class ModuleController
 {
