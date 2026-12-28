@@ -9,8 +9,10 @@ class ModuleModel
     private ?int $id;
     private string $name;
     private string $description;
+    private PDO $pdo;
 
-    public function __construct(?int $id, string $name, string $description){
+    public function __construct(PDO $pdo, ?int $id, string $name, string $description){
+        $this->pdo = $pdo;
         $this->id = $id;
         $this->name = $name;
         $this->description = $description;
