@@ -5,7 +5,7 @@ namespace SAE_PHP\views;
 /**
  * Liste des modules de cours (ModulesController).
  */
-class ModulesView implements ViewInterface
+class ModuleView implements ViewInterface
 {
     /** @param array<string, mixed> $params */
     public function render(array $params = []): void
