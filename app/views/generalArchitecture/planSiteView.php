@@ -25,11 +25,10 @@ class PlanSiteView implements ViewInterface
                     <li>
                         <a href="/">Accueil</a>
                         <ol class="toc-items">
-                            <li><a href="/#levels">Niveaux</a></li>
+                            <li><a href="/#levels">Modules</a></li>
                             <li><a href="/#ranking">Classement</a></li>
                         </ol>
                     </li>
-                    <li><a href="index.php#levels">Modules</a></li>
                     <li><a href="index.php?action=a-propos">À propos</a></li>
                     <li><a href="index.php?action=contact">Contact</a></li>
                 </ol>
