@@ -298,3 +298,19 @@ INSERT INTO Test_ (test_name, level_id) VALUES
 ('Test 2', 10),
 ('Test 1', 11),
 ('Test 2', 12);
+
+INSERT INTO Synthesis_ (synthesis_name, synthesis_content, module_id) VALUES
+('Synthese Injection', 'temp', 1),
+('Synthese Configuration', 'temp', 2),
+('Synthese IDOR', 'temp', 3),
+('Synthese Fuite de données', 'temp', 4),
+('Synthese XSS', 'temp', 5),
+('Synthese SSRF', 'temp', 6);
+
+INSERT INTO Exam_ (exam_name, module_id) VALUES
+('Evaluation Injection', 1),
+('Evaluation Configuration', 2),
+('Evaluation IDOR', 3),
+('Evaluation Fuite de données', 4),
+('Evaluation XSS', 5),
+('Evaluation SSRF', 6);

@@ -3,13 +3,15 @@
 namespace SAE_PHP\controllers;
 
 use SAE_PHP\models\UserRepository;
-use SAE_PHP\models\ModuleModel;
 use Includes\Database\DatabaseConnection;
 use Utils\Pagination;
 use Utils\SessionHelpers;
 use Utils\Template;
 use SAE_PHP\views\HomeView;
 use SAE_PHP\models\LevelModel;
+use SAE_PHP\models\SynthesisModel;
+use SAE_PHP\models\ModuleModel;
+use SAE_PHP\models\ExamModel;
 
 /**
  * Page d'accueil avec le classement paginé des joueurs.
@@ -30,6 +32,16 @@ class HomeController
             $niveaux[$row['moduleId']][] = $row;
         }
 
+        $syntheses = [];
+        foreach (SynthesisModel::findAll($pdo) as $row) {
+            $syntheses[$row['moduleId']] = $row;
+        }
+
+        $evaluations = [];
+        foreach (ExamModel::findAll($pdo) as $row) {
+            $evaluations[$row['moduleId']] = $row;
+        }
+
         $pagination = new Pagination(
             $userRepository->countAll(),
             self::PLAYERS_PER_PAGE,
@@ -44,7 +56,9 @@ class HomeController
             'players'    => $players,
             'pagination' => $pagination,
             'modules' => ModuleModel::findAll($pdo),
-            'niveaux' => $niveaux
+            'niveaux' => $niveaux,
+            'syntheses' => $syntheses,
+            'evaluations' => $evaluations
         ]);
     }
 }

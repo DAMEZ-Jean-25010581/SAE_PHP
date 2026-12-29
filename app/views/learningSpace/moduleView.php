@@ -12,6 +12,8 @@ class ModuleView implements ViewInterface
     {
         $modules = $params['modules'] ?? [];
         $niveaux = $params['niveaux'] ?? [];
+        $syntheses = $params['syntheses'] ?? [];
+        $evaluations = $params['evaluations'] ?? [];
         ?>
 <section class="modules" aria-labelledby="modules-title">
     <h2 id="modules-title" class="subtitle">Modules</h2>
@@ -20,6 +22,9 @@ class ModuleView implements ViewInterface
     <?php if (empty($modules)): ?>
         <p class="pagination-info">Aucun module pour le moment.</p>
     <?php else: ?>
+        <?php if (count($modules) > 3): ?>
+            <input type="checkbox" id="show-modules" class="modules-toggle">
+        <?php endif; ?>
         <ul class="module-grid">
             <?php foreach ($modules as $module): ?>
                 <li class="module-card">
@@ -29,6 +34,7 @@ class ModuleView implements ViewInterface
                     <?php if (empty($niveaux[$module['id']])): ?>
                         <p class="pagination-info">Aucun niveau pour le moment.</p>
                     <?php else: ?>
+
                         <?php foreach ($niveaux[$module['id']] ?? [] as $niveau): ?>
                             <h4 class="module-level"><?= htmlspecialchars($niveau['level'], ENT_QUOTES, 'UTF-8') ?></h4>
                             <?php if (empty($niveau['course'])): ?>
@@ -42,10 +48,29 @@ class ModuleView implements ViewInterface
                                 <a href="https://example.com" class="ressources"><?= htmlspecialchars($niveau['test'], ENT_QUOTES, 'UTF-8') ?></a>
                             <?php endif; ?>
                         <?php endforeach; ?>
+
+                        <?php if (empty($syntheses[$module['id']])): ?>
+                            <p class="pagination-info">Aucune synthèse pour le moment.</p>
+                        <?php else: ?>
+                            <a href="https://example.com" class="module-end module-synthesis"><?= htmlspecialchars($syntheses[$module['id']]['name'], ENT_QUOTES, 'UTF-8') ?></a>
+                        <?php endif; ?>
+
+                        <?php if (empty($evaluations[$module['id']])): ?>
+                            <p class="pagination-info">Aucune évaluation pour le moment.</p>
+                        <?php else: ?>
+                            <a href="https://example.com" class="module-end"><?= htmlspecialchars($evaluations[$module['id']]['name'], ENT_QUOTES, 'UTF-8') ?></a>
+                        <?php endif; ?>
+
                      <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>
+        <?php if (count($modules) > 3): ?>
+            <label for="show-modules" class="btn modules-more">
+                <span class="when-closed">Voir plus</span>
+                <span class="when-open">Voir moins</span>
+            </label>
+        <?php endif; ?>
     <?php endif; ?>
 </section>
 <?php
