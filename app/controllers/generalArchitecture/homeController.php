@@ -26,6 +26,7 @@ class HomeController
     {
         $pdo = DatabaseConnection::getInstance()->getConnection();
         $userRepository = new UserRepository(DatabaseConnection::getInstance());
+        $userCount = $userRepository->countAll();
 
         $niveaux = [];
         foreach (LevelModel::findAll($pdo) as $row) {
@@ -43,7 +44,7 @@ class HomeController
         }
 
         $pagination = new Pagination(
-            $userRepository->countAll(),
+            $userCount,
             self::PLAYERS_PER_PAGE,
             $_GET['page'] ?? 1
         );
@@ -54,6 +55,7 @@ class HomeController
             'title'      => 'CyberLab - Accueil',
             'isLoggedIn' => SessionHelpers::isLogin(),
             'players'    => $players,
+            'userCount' => $userCount,
             'pagination' => $pagination,
             'modules' => ModuleModel::findAll($pdo),
             'niveaux' => $niveaux,

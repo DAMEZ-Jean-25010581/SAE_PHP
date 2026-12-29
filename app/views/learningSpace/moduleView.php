@@ -10,6 +10,7 @@ class ModuleView implements ViewInterface
     /** @param array<string, mixed> $params */
     public function render(array $params = []): void
     {
+        $isLoggedIn = $params['isLoggedIn'] ?? false;
         $modules = $params['modules'] ?? [];
         $niveaux = $params['niveaux'] ?? [];
         $syntheses = $params['syntheses'] ?? [];
@@ -31,7 +32,11 @@ class ModuleView implements ViewInterface
                     <span class="module-tag" aria-hidden="true"><?= htmlspecialchars($module['tag'], ENT_QUOTES, 'UTF-8') ?></span>
                     <h3 class="rectangle-text module-title"><?= htmlspecialchars($module['title'], ENT_QUOTES, 'UTF-8') ?></h3>
                     <p class="module-description"><?= htmlspecialchars($module['description'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <?php if (empty($niveaux[$module['id']])): ?>
+                    <?php if (!$isLoggedIn): ?>
+                        <p class="module-locked">
+                            <a href="index.php?action=login" class="ressources">Connectez-vous pour débloquer ce module.</a>
+                        </p>
+                    <?php elseif (empty($niveaux[$module['id']])): ?>
                         <p class="pagination-info">Aucun niveau pour le moment.</p>
                     <?php else: ?>
 

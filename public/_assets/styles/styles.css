@@ -1272,6 +1272,11 @@ a.pagination-link:focus-visible {
     padding-top: 1.75rem;
 }
 
+.module-locked {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
 @media (max-width: 600px) {
     .module-grid {
         grid-template-columns: 1fr;
