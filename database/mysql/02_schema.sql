@@ -51,7 +51,8 @@ CREATE TABLE PasswordReset_ (
 CREATE TABLE Module_ (
     module_id          INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
     module_name        VARCHAR(255) NOT NULL UNIQUE,
-    module_description TEXT         NOT NULL
+    module_description TEXT         NOT NULL,
+    module_tag         VARCHAR(20)  NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE Exam_ (
@@ -104,7 +105,7 @@ CREATE TABLE Course_ (
         CHECK (course_index >= 1),
     level_id        INT          NOT NULL,
     UNIQUE (level_id, course_index),
-    CHECK (example_language IS NULL OR example_language IS NOT NULL), -- permet de vérifier qu'un code exemple est bien associé à un langage, et qu'un langage est bien associé à un code exemple
+    CHECK ((example_code IS NULL) = (example_language IS NULL)), -- permet de vérifier qu'un code exemple est bien associé à un langage, et qu'un langage est bien associé à un code exemple
     FOREIGN KEY (level_id) REFERENCES Level_(level_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -252,3 +253,48 @@ END$$
 
 
 DELIMITER ;
+SET NAMES utf8mb4;
+
+INSERT INTO Module_ (module_name, module_description, module_tag) VALUES
+('Injection', 'Découvrez comment injecter du code malveillant pour manipuler des données.', 'OWASP #3'),
+('Configuration', 'Repérez des permissions par défaut, ports ouverts ou fichiers laissés par erreur.', 'OWASP #5'),
+('IDOR', 'Modifiez un identifiant dans une requête pour accéder aux données d''un autre utilisateur.', 'OWASP #1'),
+('Fuite de données','Exploitez un chiffrement faible ou absent pour intercepter des données confidentielles.','OWASP #2'),
+('XSS','Injectez du code dans une page pour l''exécuter dans le navigateur d''autres utilisateurs.','OWASP #3'),
+('SSRF','Forcez le serveur à faire une requête vers une ressource interne normalement inaccessible.','OWASP #10');
+
+INSERT INTO Level_ (level_name, level_index, module_id) VALUES
+('Niveau 1', 1, 1),('Niveau 2', 2, 1),
+('Niveau 1', 1, 2),('Niveau 2', 2, 2),
+('Niveau 1', 1, 3),('Niveau 2', 2, 3),
+('Niveau 1', 1, 4),('Niveau 2', 2, 4),
+('Niveau 1', 1, 5),('Niveau 2', 2, 5),
+('Niveau 1', 1, 6),('Niveau 2', 2, 6);
+
+INSERT INTO Course_ (course_name, course_content, example_content, example_code, example_language, course_index, level_id) VALUES
+('Injection SQL', 'temp', 'temp', 'temp', 'html', 1, 1),
+('Injection Javascript', 'temp', 'temp', 'temp', 'html', 1, 2),
+('.git', 'temp', 'temp', 'temp', 'html', 1, 3),
+('.env', 'temp', 'temp', 'temp', 'html', 1, 4),
+('Module3Niveau1', 'temp', 'temp', 'temp', 'html', 1, 5),
+('Module3Niveau2', 'temp', 'temp', 'temp', 'html', 1, 6),
+('Module4Niveau1', 'temp', 'temp', 'temp', 'html', 1, 7),
+('Module4Niveau2', 'temp', 'temp', 'temp', 'html', 1, 8),
+('Module5Niveau1', 'temp', 'temp', 'temp', 'html', 1, 9),
+('Module5Niveau2', 'temp', 'temp', 'temp', 'html', 1, 10),
+('Module6Niveau1', 'temp', 'temp', 'temp', 'html', 1, 11),
+('Module6Niveau2', 'temp', 'temp', 'temp', 'html', 1, 12);
+
+INSERT INTO Test_ (test_name, level_id) VALUES
+('Test 1', 1),
+('Test 2', 2),
+('Test 1', 3),
+('Test 2', 4),
+('Test 1', 5),
+('Test 2', 6),
+('Test 1', 7),
+('Test 2', 8),
+('Test 1', 9),
+('Test 2', 10),
+('Test 1', 11),
+('Test 2', 12);

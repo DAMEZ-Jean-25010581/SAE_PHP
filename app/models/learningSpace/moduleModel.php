@@ -63,9 +63,10 @@ class ModuleModel
         return $this;
     }
 
-    public function findAll(PDO $pdo): array
+    public static function findAll(PDO $pdo): array
     {
-        $stmt = $pdo->query('SELECT * FROM Module');
+        $stmt = $pdo->query('SELECT module_tag AS tag, module_name AS title, module_description AS description
+             FROM Module_ ORDER BY module_id');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 

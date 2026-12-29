@@ -1113,7 +1113,7 @@ a.pagination-link:focus-visible {
 
 .module-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
     gap: 2rem;
     list-style: none;
     margin: 0;
@@ -1121,14 +1121,16 @@ a.pagination-link:focus-visible {
 }
 
 .module-card {
-    display: flex;
+    display: grid;
     flex-direction: column;
     text-align: left;
     padding: 1.75rem;
-    border: 2px solid #48C0D2;
+    border: 2px solid #48c0d2;
     border-radius: 5px;
-    background: rgba(10, 12, 24, 0.7);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    background: rgba(10,12,24,.7);
+    transition: transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+    column-gap: 1rem;
+    grid-template-columns: 1fr auto;
 }
 
 .module-card:hover {
@@ -1141,31 +1143,39 @@ a.pagination-link:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    align-self: flex-start;
-    min-width: 3.5rem;
-    height: 3.5rem;
-    padding: 0 0.5rem;
+    align-self: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 .5rem;
     box-sizing: border-box;
-    border: 1px solid #5FF6AD;
-    border-radius: 5px;
-    background-color: rgba(95, 246, 173, 0.08);
-    color: #5FF6AD;
-    font-family: 'Audiowide', sans-serif;
-    font-size: 0.95rem;
+    border: 1px solid #d5ff60;
+    border-radius: 15px;
+    background-color: #a3bd5314;
+    color: #d5ff60;
+    font-family: Audiowide,sans-serif;
+    font-size: .95rem;
+    grid-column: 2;
+    grid-row: 1;
+    transform: translateY(-0.4rem);
 }
 
 .module-title {
-    margin: 1.25rem 0 0.75rem;
     font-size: 1.4rem;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
 }
 
 .module-description {
     flex: 1;
-    margin: 0 0 1.5rem;
+    margin: 1rem -1.75rem 0;
     color: #fff;
-    font-family: 'Chakra Petch', sans-serif;
-    font-weight: 300;
+    font-family: Chakra Petch,sans-serif;
+    font-weight: 400;
     line-height: 1.5;
+    border-top: 2px solid #48C0D2;
+    padding: 1rem 1.75rem 0;
+    grid-column: 1 / -1;
 }
 
 .module-level {
