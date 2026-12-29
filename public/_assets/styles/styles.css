@@ -1181,11 +1181,12 @@ a.pagination-link:focus-visible {
 .module-level {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    margin: 0;
-    color: #98D1F4;
-    font-family: 'Aldrich', sans-serif;
-    font-size: 0.95rem;
+    gap: .75rem;
+    color: #98d1f4;
+    font-family: Chakra Petch,sans-serif;
+    font-size: 1.2rem;
+    grid-column: 1 / -1;
+    margin: 1.25rem 0 1rem;
 }
 
 .module-bars {
@@ -1210,6 +1211,11 @@ a.pagination-link:focus-visible {
 
 .module-level-2 {
     color: #48C0D2;
+}
+
+.ressources {
+    font-family: Chakra Petch,sans-serif;
+    margin: 0 0 0 1rem;
 }
 
 @media (max-width: 600px) {
