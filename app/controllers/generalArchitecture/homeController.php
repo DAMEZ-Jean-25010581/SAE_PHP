@@ -8,6 +8,10 @@ use Utils\Pagination;
 use Utils\SessionHelpers;
 use Utils\Template;
 use SAE_PHP\views\HomeView;
+use SAE_PHP\models\LevelModel;
+use SAE_PHP\models\SynthesisModel;
+use SAE_PHP\models\ModuleModel;
+use SAE_PHP\models\ExamModel;
 
 /**
  * Page d'accueil avec le classement paginé des joueurs.
@@ -20,7 +24,23 @@ class HomeController
     /** Récupère la page du classement demandée et affiche l'accueil. */
     public function execute(): void
     {
+        $pdo = DatabaseConnection::getInstance()->getConnection();
         $userRepository = new UserRepository(DatabaseConnection::getInstance());
+
+        $niveaux = [];
+        foreach (LevelModel::findAll($pdo) as $row) {
+            $niveaux[$row['moduleId']][] = $row;
+        }
+
+        $syntheses = [];
+        foreach (SynthesisModel::findAll($pdo) as $row) {
+            $syntheses[$row['moduleId']] = $row;
+        }
+
+        $evaluations = [];
+        foreach (ExamModel::findAll($pdo) as $row) {
+            $evaluations[$row['moduleId']] = $row;
+        }
 
         $pagination = new Pagination(
             $userRepository->countAll(),
@@ -35,6 +55,10 @@ class HomeController
             'isLoggedIn' => SessionHelpers::isLogin(),
             'players'    => $players,
             'pagination' => $pagination,
+            'modules' => ModuleModel::findAll($pdo),
+            'niveaux' => $niveaux,
+            'syntheses' => $syntheses,
+            'evaluations' => $evaluations
         ]);
     }
 }

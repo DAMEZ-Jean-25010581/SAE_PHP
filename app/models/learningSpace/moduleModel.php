@@ -9,11 +9,13 @@ class ModuleModel
     private ?int $id;
     private string $name;
     private string $description;
+    private string $tag;
 
-    public function __construct(?int $id, string $name, string $description){
+    public function __construct(?int $id, string $name, string $description, string $tag){
         $this->id = $id;
         $this->name = $name;
         $this->description = $description;
+        $this->tag = $tag;
     }
 
     /**
@@ -33,16 +35,6 @@ class ModuleModel
         return $this->name;
     }
 
-    /**
-     * Set the value of name
-     *
-     * @return  self
-     */ 
-    public function setName($name)
-    {
-        $this->name = $name;
-        return $this;
-    }
 
     /**
      * Get the value of description
@@ -53,19 +45,17 @@ class ModuleModel
     }
 
     /**
-     * Set the value of description
-     *
-     * @return  self
+     * Get the value of the tag
      */ 
-    public function setDescription($description)
+    public function getTag(): string
     {
-        $this->description = $description;
-        return $this;
+        return $this->tag;
     }
 
-    public function findAll(PDO $pdo): array
+    public static function findAll(PDO $pdo): array
     {
-        $stmt = $pdo->query('SELECT * FROM Module');
+        $stmt = $pdo->query('SELECT module_id AS id, module_tag AS tag, module_name AS title, module_description AS description
+             FROM Module_ ORDER BY module_id');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
