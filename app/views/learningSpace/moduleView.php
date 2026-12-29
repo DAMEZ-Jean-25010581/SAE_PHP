@@ -22,7 +22,7 @@ class ModuleView implements ViewInterface
     <?php if (empty($modules)): ?>
         <p class="pagination-info">Aucun module pour le moment.</p>
     <?php else: ?>
-        <?php if (count($modules) > 3): ?>
+        <?php if (\count($modules) > 3): ?>
             <input type="checkbox" id="show-modules" class="modules-toggle">
         <?php endif; ?>
         <ul class="module-grid">
@@ -65,7 +65,7 @@ class ModuleView implements ViewInterface
                 </li>
             <?php endforeach; ?>
         </ul>
-        <?php if (count($modules) > 3): ?>
+        <?php if (\count($modules) > 3): ?>
             <label for="show-modules" class="btn modules-more">
                 <span class="when-closed">Voir plus</span>
                 <span class="when-open">Voir moins</span>
