@@ -4,7 +4,7 @@ namespace SAE_PHP\models;
 
 use PDO;
 
-class synthesisModel {
+class SynthesisModel {
     private ?int $id;
     private string $name;
     private string $content;
