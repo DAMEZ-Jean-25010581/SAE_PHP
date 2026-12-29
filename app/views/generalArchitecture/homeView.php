@@ -12,6 +12,7 @@ class HomeView implements ViewInterface
     {
         $isLoggedIn = $params['isLoggedIn'] ?? false;
         $players = $params['players'] ?? [];
+        $userCount = $params['userCount'] ?? 0;
         $pagination = $params['pagination'] ?? null;
         ?>
 <!-- UPPER SECTION -->
@@ -47,7 +48,7 @@ class HomeView implements ViewInterface
         <ul>
             <li>
                 <section class="data-rectangle">
-                    <span class="rectangle-text">XXX+</span>
+                    <span class="rectangle-text"><?= (int) $userCount ?></span>
                     <p class="data-descriptive-text">UTILISATEURS <br> INSCRITS</p>
                 </section>
             </li>
