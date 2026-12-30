@@ -101,7 +101,6 @@ CREATE TABLE Level_ (
 CREATE TABLE Course_ (
     course_id       INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
     course_name     VARCHAR(255) NOT NULL,
-    course_description VARCHAR(255) NOT NULL,
     course_content  MEDIUMTEXT   NOT NULL,         -- contenu HTML
     example_content MEDIUMTEXT   NOT NULL,         -- contenu HTML
     example_code    TEXT         NULL,             -- code source exemple (HTML, JS, PHP, etc.)
