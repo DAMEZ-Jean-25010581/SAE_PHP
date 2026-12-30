@@ -9,6 +9,7 @@
 SET NAMES utf8mb4;
 
 -- Ordre : enfants d'abord, parents ensuite
+DROP TABLE IF EXISTS UserAchievement_;
 DROP TABLE IF EXISTS CourseSkill_;
 DROP TABLE IF EXISTS UserExamAnswer_;
 DROP TABLE IF EXISTS UserTestChoice_;
@@ -29,6 +30,7 @@ DROP TABLE IF EXISTS Session_;
 DROP TABLE IF EXISTS ContactMessage_;
 DROP TABLE IF EXISTS User_;
 DROP TABLE IF EXISTS Skill_;
+DROP TABLE IF EXISTS Achievement_;
 
 CREATE TABLE User_ (
     user_id       INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -201,6 +203,20 @@ CREATE TABLE CourseSkill_ (
     PRIMARY KEY (course_id, skill_id),
     FOREIGN KEY (course_id) REFERENCES Course_(course_id) ON DELETE CASCADE,
     FOREIGN KEY (skill_id)  REFERENCES Skill_(skill_id)   ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE Achievement_ (
+    achievement_id   INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    achievement_name VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE UserAchievement_ (
+    user_id        INT      NOT NULL,
+    achievement_id INT      NOT NULL,
+    unlocked_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, achievement_id),
+    FOREIGN KEY (user_id)        REFERENCES User_(user_id)               ON DELETE CASCADE,
+    FOREIGN KEY (achievement_id) REFERENCES Achievement_(achievement_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- =====================================================================
