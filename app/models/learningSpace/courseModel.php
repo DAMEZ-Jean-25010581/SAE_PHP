@@ -20,15 +20,18 @@ class CourseModel
 {
     private ?int $id;
     private string $name;
+
+    private string $description;
     private string $content;
     private string $exampleContent;
     private ?string $exampleCode;
     private int $index;
     private int $levelId;
     private ?ExampleLanguage $exampleLanguage = null;
-    public function __construct(?int $id, string $name, string $content, string $exampleContent, ?string $exampleCode, ?ExampleLanguage $exampleLanguage, int $index, int $levelId){
+    public function __construct(?int $id, string $name, string $description, string $content, string $exampleContent, ?string $exampleCode, ?ExampleLanguage $exampleLanguage, int $index, int $levelId){
         $this->id = $id;
         $this->name = $name;
+        $this->description = $description;
         $this->content = $content;
         $this->exampleContent = $exampleContent;
         $this->exampleCode = $exampleCode;
@@ -51,6 +54,11 @@ class CourseModel
     public function getName()
     {
         return $this->name;
+    }
+
+    public function getDescription()
+    {
+        return $this->description;
     }
 
     /**
@@ -104,5 +112,14 @@ class CourseModel
          SELECT course_id id, course_name name, level_id levelId FROM Course_
          ORDER BY id;');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function countByLevel(PDO $pdo, int $levelId): int
+    {
+        $stmt = $pdo->prepare('
+         SELECT COUNT(course_id) nbCours FROM Course_
+         WHERE level_id = :levelId;');
+        $stmt->execute(['levelId' => $levelId]);
+        return (int) $stmt->fetchColumn();
     }
 }
