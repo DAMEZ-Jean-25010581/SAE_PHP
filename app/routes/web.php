@@ -60,5 +60,9 @@ class Web
         Route::add('/plan-du-site', function () {
             (new \SAE_PHP\controllers\PlanSiteController())->execute();
         });
+
+        Route::add('/course', function () {
+            (new \SAE_PHP\controllers\CourseController())->execute();
+        });
     }
 }
