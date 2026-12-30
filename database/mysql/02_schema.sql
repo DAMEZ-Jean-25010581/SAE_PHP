@@ -9,6 +9,7 @@
 SET NAMES utf8mb4;
 
 -- Ordre : enfants d'abord, parents ensuite
+DROP TABLE IF EXISTS CourseSkill_;
 DROP TABLE IF EXISTS UserExamAnswer_;
 DROP TABLE IF EXISTS UserTestChoice_;
 DROP TABLE IF EXISTS UserExamResult_;
@@ -27,6 +28,7 @@ DROP TABLE IF EXISTS PasswordReset_;
 DROP TABLE IF EXISTS Session_;
 DROP TABLE IF EXISTS ContactMessage_;
 DROP TABLE IF EXISTS User_;
+DROP TABLE IF EXISTS Skill_;
 
 CREATE TABLE User_ (
     user_id       INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -187,6 +189,19 @@ CREATE TABLE UserExamAnswer_ (
     FOREIGN KEY (question_id) REFERENCES ExamQuestion_(question_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE Skill_ (
+    skill_id   INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    skill_name VARCHAR(50)  NOT NULL UNIQUE,
+    skill_icon VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE CourseSkill_ (
+    course_id INT NOT NULL,
+    skill_id  INT NOT NULL,
+    PRIMARY KEY (course_id, skill_id),
+    FOREIGN KEY (course_id) REFERENCES Course_(course_id) ON DELETE CASCADE,
+    FOREIGN KEY (skill_id)  REFERENCES Skill_(skill_id)   ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- =====================================================================
 -- Triggers
