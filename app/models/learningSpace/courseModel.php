@@ -122,4 +122,13 @@ class CourseModel
         $stmt->execute(['levelId' => $levelId]);
         return (int) $stmt->fetchColumn();
     }
+
+    public static function findById(PDO $pdo, int $id): ?array
+    {
+        $stmt = $pdo->prepare('
+         SELECT course_name AS name, course_description AS description, course_content AS content FROM Course_
+         WHERE course_id = :id;');
+        $stmt->execute(['id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
 }
