@@ -2,7 +2,7 @@
 
 namespace SAE_PHP\controllers;
 
-use Template;
+use Utils\Template;
 use Includes\Database\DatabaseConnection;
 use Utils\SessionHelpers;
 use SAE_PHP\models\CourseModel;
