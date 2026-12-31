@@ -84,7 +84,10 @@ CREATE TABLE ExamQuestion_ (
     points           INT  NOT NULL DEFAULT 1
         CHECK (points > 0),
     exam_id          INT  NOT NULL,
-    CHECK (example_language IS NULL OR example_language IS NOT NULL), -- permet de vérifier qu'un code exemple est bien associé à un langage, et qu'un langage est bien associé à un code exemple
+    question_index INT NOT NULL
+    CHECK (question_index >= 1),
+    UNIQUE (exam_id, question_index),
+    CHECK ((example_code IS NULL) = (example_language IS NULL)), -- permet de vérifier qu'un code exemple est bien associé à un langage, et qu'un langage est bien associé à un code exemple
     FOREIGN KEY (exam_id) REFERENCES Exam_(exam_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
