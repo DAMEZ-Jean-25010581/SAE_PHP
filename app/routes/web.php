@@ -63,6 +63,6 @@ class Web
 
         Route::add('/course', function () {
             (new \SAE_PHP\controllers\CourseController())->execute();
-        });
+        }, ['GET', 'POST']);
     }
 }
