@@ -63,4 +63,22 @@ class LevelModel
         ORDER BY Module_.module_id, Level_.level_index;');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public static function findPrevious(PDO $pdo, int $moduleId, int $index) : ?LevelModel
+    {
+        $stmt = $pdo->prepare('
+        SELECT Level_.level_id AS id, level_name AS name, level_index AS index, module_id AS module FROM Level_
+        WHERE module_id = :moduleId AND level_index = :index - 1;');
+        $stmt->execute(['moduleId' => $moduleId, 'index' => $index]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$row){
+            return null;
+        }
+        return new LevelModel(
+            $row['id'],
+            $row['name'],
+            $row['index'],
+            $row['moduleId']
+        );
+    }
 }
